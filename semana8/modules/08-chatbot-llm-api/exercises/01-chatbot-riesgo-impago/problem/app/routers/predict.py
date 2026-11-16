@@ -7,3 +7,7 @@ router = APIRouter()
 
 
 # TODO: POST /predict (entrada PrestamoEntrada, salida PrediccionSalida)
+
+@router.post("/predict", response_model=PrediccionSalida)
+def predict(entrada: PrestamoEntrada) -> PrediccionSalida:
+    return predecir(entrada)
