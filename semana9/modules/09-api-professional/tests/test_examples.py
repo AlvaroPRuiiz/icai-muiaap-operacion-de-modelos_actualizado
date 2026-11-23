@@ -92,3 +92,13 @@ def test_openapi_documents_errors_and_examples() -> None:
     assert error_ref["schema"]["$ref"].endswith("ErrorResponse")
     examples = operation["requestBody"]["content"]["application/json"]["examples"]
     assert set(examples) == {"valid", "minor"}
+
+
+def test_income_cero_devuelve_422(errors_client: TestClient) -> None:
+    response = errors_client.post(
+        "/v1/scores",
+        json={"age": 30, "income": 0},
+    )
+
+    assert response.status_code == 422
+    assert response.json()["error"]["fields"][0]["field"] == "income"
